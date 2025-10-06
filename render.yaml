@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: sisika-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        value: 8380208071:AAFEFGImYQKnXgXEBYd1nHLPmYS5oSmhvN0
+      - key: ADMINS
+        value: "1332517469,7689890294,5291702900,1003222885,1256203078"

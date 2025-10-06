@@ -1,0 +1,35 @@
+2025-10-06 22:53:33,026 - database - INFO - ✅ База даних ініціалізована
+2025-10-06 22:53:33,026 - __main__ - INFO - 🚀 Сісіка Бот запущено!
+2025-10-06 22:53:33,027 - __main__ - INFO - 📊 База даних ініціалізована
+2025-10-06 22:53:33,027 - __main__ - INFO - 🎮 Модулі завантажено
+2025-10-06 22:53:33,027 - aiogram.dispatcher - INFO - Start polling
+2025-10-06 22:53:33,183 - aiogram.dispatcher - INFO - Run polling for bot @PipisikaNew_bot id=8380208071 - 'Pipisika'
+2025-10-06 22:54:03,912 - aiogram.event - INFO - Update id=214504759 is handled. Duration 188 ms by bot id=8380208071
+2025-10-06 22:54:14,488 - aiogram.event - INFO - Update id=214504760 is handled. Duration 188 ms by bot id=8380208071
+2025-10-06 22:54:33,636 - aiogram.event - INFO - Update id=214504761 is handled. Duration 78 ms by bot id=8380208071
+2025-10-06 22:54:46,569 - aiogram.event - INFO - Update id=214504762 is handled. Duration 172 ms by bot id=8380208071
+2025-10-06 22:54:50,908 - aiogram.event - INFO - Update id=214504763 is handled. Duration 125 ms by bot id=8380208071
+2025-10-06 22:54:55,932 - aiogram.event - INFO - Update id=214504764 is handled. Duration 61 ms by bot id=8380208071
+2025-10-06 22:55:26,452 - aiogram.event - INFO - Update id=214504765 is handled. Duration 63 ms by bot id=8380208071
+2025-10-06 22:55:30,208 - aiogram.event - INFO - Update id=214504766 is handled. Duration 77 ms by bot id=8380208071
+2025-10-06 22:56:17,901 - aiogram.event - INFO - Update id=214504767 is handled. Duration 140 ms by bot id=8380208071
+2025-10-06 22:58:02,042 - aiogram.event - INFO - Update id=214504768 is handled. Duration 78 ms by bot id=8380208071
+2025-10-06 22:58:03,049 - aiogram.event - INFO - Update id=214504769 is handled. Duration 139 ms by bot id=8380208071
+2025-10-06 22:58:04,328 - aiogram.event - INFO - Update id=214504770 is not handled. Duration 0 ms by bot id=8380208071
+2025-10-06 22:58:06,789 - aiogram.event - INFO - Update id=214504771 is handled. Duration 0 ms by bot id=8380208071
+2025-10-06 22:59:51,650 - aiogram.event - INFO - Update id=214504772 is handled. Duration 140 ms by bot id=8380208071
+2025-10-06 23:00:00,088 - aiogram.event - INFO - Update id=214504773 is handled. Duration 139 ms by bot id=8380208071
+2025-10-06 23:00:03,728 - aiogram.event - INFO - Update id=214504774 is handled. Duration 77 ms by bot id=8380208071
+2025-10-06 23:00:07,131 - aiogram.event - INFO - Update id=214504775 is handled. Duration 109 ms by bot id=8380208071
+2025-10-06 23:00:30,024 - aiogram.event - INFO - Update id=214504776 is handled. Duration 140 ms by bot id=8380208071
+2025-10-06 23:00:41,124 - aiogram.event - INFO - Update id=214504777 is not handled. Duration 0 ms by bot id=8380208071
+2025-10-06 23:07:51,528 - aiogram.dispatcher - INFO - Polling stopped
+2025-10-06 23:07:51,530 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-10-06 23:07:51,531 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8380208071)
+2025-10-06 23:07:51,788 - aiogram.dispatcher - INFO - Polling stopped for bot @PipisikaNew_bot id=8380208071 - 'Pipisika'
+2025-10-06 23:07:59,268 - database - INFO - ✅ База даних ініціалізована
+2025-10-06 23:07:59,268 - __main__ - INFO - 🚀 Сісіка Бот запущено!
+2025-10-06 23:07:59,268 - __main__ - INFO - 📊 База даних ініціалізована
+2025-10-06 23:07:59,269 - __main__ - INFO - 🎮 Модулі завантажено
+2025-10-06 23:07:59,269 - aiogram.dispatcher - INFO - Start polling
+2025-10-06 23:07:59,445 - aiogram.dispatcher - INFO - Run polling for bot @PipisikaNew_bot id=8380208071 - 'Sisika pipisika bot'
