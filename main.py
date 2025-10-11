@@ -1,44 +1,27 @@
 import asyncio
 import logging
+import os
+import sqlite3
 from aiogram import Bot, Dispatcher, Router
 from aiogram.filters import Command
 from aiogram.types import Message
-import sqlite3
-import os
+import atexit
+import signal
+import sys
 
-from database import init_db, update_user_data
-from subscription_manager import SubscriptionManager
-from admin_panel import AdminPanel
-from broadcast_manager import BroadcastManager
-from game_commands import GameCommands
+# Налаштування з змінних середовища
+BOT_TOKEN = os.getenv('BOT_TOKEN', '8380208071:AAFEFGImYQKnXgXEBYd1nHLPmYS5oSmhvN0')
+ADMINS = [int(x.strip()) for x in os.getenv('ADMINS', '1332517469').split(',') if x.strip()]
 
-# Додайте на початку файлу
-import os
-
-# Перевірка середовища
-if os.getenv('RAILWAY_ENVIRONMENT'):
-    # На Railway - використовуємо абсолютний шлях
-    DB_PATH = "/tmp/sisika_bot.db"
-else:
-    # Локально
-    DB_PATH = "sisika_bot.db"
-
-
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-BOT_TOKEN = os.getenv('BOT_TOKEN')
-ADMINS = [int(x.strip()) for x in os.getenv('ADMINS', '').split(',') if x.strip()]
+# Шлях до бази даних
+DB_PATH = "/tmp/sisika_bot.db" if 'RENDER' in os.environ else "sisika_bot.db"
 
 # Налаштування логування
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('sisika_bot.log', encoding='utf-8'),
-        logging.StreamHandler()
+        logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
@@ -48,6 +31,13 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 router = Router()
 dp.include_router(router)
+
+# Імпорт менеджерів
+from database import init_db, update_user_data
+from subscription_manager import SubscriptionManager
+from admin_panel import AdminPanel
+from broadcast_manager import BroadcastManager
+from game_commands import GameCommands
 
 # Ініціалізація менеджерів
 subscription_manager = SubscriptionManager(bot)
@@ -63,9 +53,9 @@ async def start_command(message: Message):
     
     await message.answer(
         "🌟 <b>Вітаю в Сісіка Боті! 🍑</b>\n\n"
-        "💖 <i>Це гра, де твій сісік може збільшуватись та зменшуватись!</i>\n\n"
+        "💖 <i>Це гра, де твій сісіки можуть збільшуватись та зменшуватись!</i>\n\n"
         "🎮 <b>Основні команди:</b>\n"
-        "├ /sisika_grow - Змінити розмір сісіка\n"
+        "├ /sisika_grow - Змінити розмір сіськи\n"
         "├ /sisika_top - Топ гравців у цьому чаті\n"
         "├ /sisika_global_top - Глобальний топ\n"
         "├ /profile - Мій профіль та статистика\n"
@@ -75,30 +65,17 @@ async def start_command(message: Message):
         parse_mode="HTML"
     )
 
-@router.message(Command("sisika_help"))
-async def help_command(message: Message):
-    help_text = (
-        "📖 <b>ДОПОМОГА СІСІКА БОТА</b>\n\n"
-        
-        "🎮 <b>Ігрові команди:</b>\n"
-        "├ /sisika_grow - Змінити розмір (1 раз на день)\n"
-        "├ /sisika_top - Топ 10 гравців чату\n"
-        "├ /sisika_global_top - Глобальний топ\n"
-        "├ /profile - Мій профіль\n"
-        "└ /sisika_fight - Бійка сісіками\n\n"
-        
-        "💎 <b>Преміум система:</b>\n"
-        "├ /subscription - Інформація про підписки\n"
-        "├ Преміум: більше см + 2x монети\n"
-        "└ VIP: максимум см + 3x монети\n\n"
-        
-        "🎁 <b>Інше:</b>\n"
-        "├ /sisika_promo - Використати промокод\n"
-        "└ /sisika_help - Ця довідка\n\n"
-        
-        "💖 <i>Грай розумно та отримуй задоволення!</i>"
+@router.message(Command("status"))
+async def status_command(message: Message):
+    """Команда для перевірки статусу бота"""
+    await message.answer(
+        "🤖 <b>Статус бота:</b> 🟢 Працює\n"
+        "🌐 <b>Хостинг:</b> Render.com\n"
+        "💾 <b>База даних:</b> Активна\n"
+        "🚀 <b>Версія:</b> 2.0\n\n"
+        "💫 <i>Все працює стабільно!</i>",
+        parse_mode="HTML"
     )
-    await message.answer(help_text, parse_mode="HTML")
 
 # Реєстрація команд з інших модулів
 game_commands.register_handlers(router)
@@ -112,7 +89,7 @@ async def on_bot_added_to_chat(message: Message):
         if new_member.id == bot.id:
             await message.answer(
                 "🌟 <b>Дякую за додавання! Я Сісіка Бот! 🍑</b>\n\n"
-                "💖 <i>Допоможу вам збільшити ваші сісіки!</i>\n\n"
+                "💖 <i>Допоможу вам збільшити ваші сіськи!</i>\n\n"
                 "🎮 <b>Щоб почати гру, використовуйте:</b>\n"
                 "└ /sisika_grow - змінити розмір\n"
                 "└ /sisika_top - подивитись топ\n"
@@ -123,20 +100,22 @@ async def on_bot_added_to_chat(message: Message):
             )
             break
 
+
+
 async def main():
     # Ініціалізація бази даних
     init_db()
     
-    logger.info("🚀 Сісіка Бот запущено!")
+    logger.info("🚀 Сісіка Бот запущено на Render!")
     logger.info("📊 База даних ініціалізована")
     logger.info("🎮 Модулі завантажено")
     
     try:
-        await dp.start_polling(bot)
+        await dp.start_polling(bot, skip_updates=True)
     except Exception as e:
         logger.error(f"❌ Помилка запуску бота: {e}")
-    finally:
-        await bot.session.close()
+    
+        
 
 if __name__ == "__main__":
     asyncio.run(main())
